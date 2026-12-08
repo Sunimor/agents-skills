@@ -47,14 +47,16 @@
 
 ## 本机维护与同步
 
-当前 Mac 工作副本为 `~/agents-skills`，chezmoi 的 sourceDir 指向此目录。原有每小时自动化沿用同一个任务，运行：
+新 GitHub 工作副本为 `~/agents-skills`。Mac 的 chezmoi 源和每小时自动化暂未切换：迁移前发现 Gemini/DSH 的 8 个链接改回了 CC Switch 目录，4 个旧链接已删除，旧源的 chezmoi verify 已不通过。等待用户确认是否恢复 Git 定义，避免覆盖当前选择。
+
+确认接管后，chezmoi 的 sourceDir 和原有每小时任务应改用新工作副本，入口为：
 
 ```bash
 cd ~/agents-skills
 /opt/homebrew/bin/uv run --locked python -m scripts.auto_sync
 ```
 
-自动同步通过公开 HTTPS 拉取 GitHub，不再指定旧 DMIT 私有 Git 的 SSH 配置。保持脏工作区、分叉、Skill/MCP 漂移检查；候选版本验证后才快进并应用。失败保留非零状态，不自动 stash、提交、推送或强制覆盖。
+新入口通过公开 HTTPS 拉取 GitHub，不再指定旧 DMIT 私有 Git 的 SSH 配置。保持脏工作区、分叉、Skill/MCP 漂移检查；候选版本验证后才快进并应用。失败保留非零状态，不自动 stash、提交、推送或强制覆盖。
 
 结果仍写入 `~/.local/state/agent-toolkit/auto-sync-last.json`，MCP 所有权状态保留原位置，继续识别已有受管配置。Provider、登录态、应用集成 MCP 和旧 WebDAV 快照不进入 Git；不要用旧快照整体恢复当前 Mac。
 
@@ -78,4 +80,4 @@ git push origin main
 
 DMIT 新工作副本为 `/var/lib/agent-toolkit/agents-skills`，从 GitHub 读取；保留 server profile，未绑定 Mac 设备，因此不会启动 Mac 仪器服务或写入 Mac 路径。服务器 CC Switch Web 仍独立管理自己的配置，网页编辑不会自动提交到 GitHub。
 
-旧私有仓库和工作副本保留作迁移回滚材料，不再作为当前设备的同步源。基线与回滚说明见 [docs/migration.md](docs/migration.md)。目前仅当前 Mac 的分发经过实机验证，新增 Windows/Linux 客户端需要独立审核设备配置。
+DMIT 旧私有仓库和旧工作副本保留作回滚材料；Mac 旧源仍保留，待确认后切换。基线与回滚说明见 [docs/migration.md](docs/migration.md)。目前仅当前 Mac 的分发经过实机验证，新增 Windows/Linux 客户端需要独立审核设备配置。

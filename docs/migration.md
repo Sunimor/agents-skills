@@ -13,11 +13,11 @@
 
 ## 切换范围
 
-Mac 的 chezmoi 源切换到 ~/agents-skills，每小时同步任务改用新路径，从 GitHub HTTPS 读取；推送仍使用本机 SSH。同步代码移除旧 DMIT SSH 配置的强制注入，由 Git 远端配置决定连接方式。
+Mac 的新工作副本为 ~/agents-skills，GitHub HTTPS 用于读取，SSH 用于推送。同步代码已移除旧 DMIT SSH 配置的强制注入。chezmoi 源及每小时同步任务尚未切换：发现 8 个 Gemini/DSH 链接已改回 CC Switch 目录，4 个旧链接被删除，旧源的 chezmoi verify 失败。先保留现场，等待用户确认是否恢复 Git 定义。
 
 DMIT 的 chezmoi 源切换到 /var/lib/agent-toolkit/agents-skills，工作副本从 GitHub HTTPS 读取。未修改 CC Switch Web 的 Provider、数据库或登录凭据，未启用服务器的 Mac 设备绑定。
 
-旧 ~/agent-toolkit、DMIT 的 /var/lib/agent-toolkit/source 和 /srv/agent-toolkit.git 保留，当前同步入口不再使用。旧只读 SSH 凭据保留在本机，GitHub HTTPS 拉取不使用它。
+DMIT 的 /var/lib/agent-toolkit/source 和 /srv/agent-toolkit.git 保留为回滚材料，服务器不再使用旧源。Mac 的 ~/agent-toolkit 和旧自动同步入口暂时保留，等待链接冲突处理决定。旧只读 SSH 凭据保留在本机，GitHub HTTPS 拉取不使用它。
 
 ## 回滚
 
