@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "description": "Headless server: enable tools only after their implementations and credentials are configured.",
+  "mcp": {},
+  "skills": []
+}

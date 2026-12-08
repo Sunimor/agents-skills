@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "c-coding-style": {
+      "path": "home/dot_agents/skills/c-coding-style",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "local:c-coding-style",
+        "repository": null,
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    },
+    "doc-convert": {
+      "path": "home/dot_agents/skills/doc-convert",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "local:doc-convert",
+        "repository": null,
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    },
+    "embedded-c-coding-standard": {
+      "path": "home/dot_agents/skills/embedded-c-coding-standard",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "embedded-c-coding-standard",
+        "repository": null,
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    },
+    "mineru": {
+      "path": "home/dot_agents/skills/mineru",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "opendatalab/MinerU:mineru",
+        "repository": "https://github.com/opendatalab/MinerU",
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    },
+    "param-excel": {
+      "path": "home/dot_agents/skills/param-excel",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "local:param-excel",
+        "repository": null,
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    },
+    "tech-doc": {
+      "path": "home/dot_agents/skills/tech-doc",
+      "origin": {
+        "kind": "local-snapshot",
+        "cc_switch_id": "local:tech-doc",
+        "repository": null,
+        "upstream_commit": null
+      },
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "license": "not-recorded"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "platform": "darwin",
+  "profile": "development",
+  "variables": {
+    "PSU_ADDRESS": "tcp://192.168.1.252:5025"
+  },
+  "skills": [
+    "c-coding-style",
+    "doc-convert",
+    "embedded-c-coding-standard",
+    "mineru",
+    "param-excel",
+    "tech-doc"
+  ],
+  "skill_links": [
+    ".claude/skills/param-excel",
+    ".claude/skills/doc-convert",
+    ".claude/skills/c-coding-style",
+    ".claude/skills/tech-doc",
+    ".gemini/config/skills/embedded-c-coding-standard",
+    ".gemini/config/skills/param-excel",
+    ".gemini/config/skills/doc-convert",
+    ".gemini/config/skills/c-coding-style",
+    ".gemini/config/skills/tech-doc",
+    ".dsh/skills/embedded-c-coding-standard",
+    ".dsh/skills/param-excel",
+    ".dsh/skills/doc-convert",
+    ".dsh/skills/c-coding-style",
+    ".dsh/skills/tech-doc",
+    ".workbuddy/skills/embedded-c-coding-standard",
+    ".codebuddy/skills/embedded-c-coding-standard"
+  ],
+  "mcp": [
+    {
+      "id": "siglent-sds",
+      "agent": "codex",
+      "target": "${HOME}/.codex/config.toml"
+    },
+    {
+      "id": "siglent-spd3303",
+      "agent": "codex",
+      "target": "${HOME}/.codex/config.toml"
+    },
+    {
+      "id": "grep",
+      "agent": "claude",
+      "target": "${HOME}/.claude.json",
+      "project": "${HOME}/tmp"
+    }
+  ]
+}

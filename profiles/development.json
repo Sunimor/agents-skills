@@ -1,0 +1,4 @@
+{
+  "schema_version": 1,
+  "description": "Current Mac migration: explicit device bindings; application MCPs retain their original owner."
+}

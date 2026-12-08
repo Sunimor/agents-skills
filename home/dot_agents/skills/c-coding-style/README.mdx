@@ -1,0 +1,34 @@
+# 嵌入式 C 编码规范
+
+本目录是完整的嵌入式 C 编码规范：给人读的手册，也是 Agent 写、改、审、重构 C 时的执行依据。
+
+安全优先于性能，确定性优先于灵活性，正确性优先于写得短。流程要能直接看出来。简单直接的实现优先于再套一层。已有接口和参数语义保持兼容，不顺手改无关代码。
+
+Git 提交和改动说明不写在这里。Cursor 侧加密通道只看仓库规则。
+
+## 怎么读
+
+1. 先看本页总览。
+2. 按主题读 [standards/](standards/naming-and-types.mdx) 里的通用规范。
+3. 审查和整改分别看 [workflows/review-checklist.mdx](workflows/review-checklist.mdx) 与 [workflows/refactor-guide.mdx](workflows/refactor-guide.mdx)。
+4. 需要对照写法时看 [examples/patterns.mdx](examples/patterns.mdx)。
+5. 在 Ampere_PwrMotor 仓库写代码时，再读 [adapters/ampere-pwrmotor.mdx](adapters/ampere-pwrmotor.mdx)。项目符号以适配层为准。
+
+Agent 入口是 [SKILL.md](SKILL.md)，只做场景路由，不重复抄正文。
+
+## 总览
+
+| 编号 | 规则维度 | 核心要求 | 正文 |
+| :---: | --- | --- | --- |
+| 1 | 命名、类型与接口 | 类型前缀；对外用枚举和 `static inline` getter；内部校验用 `Mod_Check*` | [naming-and-types.mdx](standards/naming-and-types.mdx) |
+| 2 | 状态机与表驱动 | 显式枚举加 `switch`；动作相同的分支可以叠在一起，也可以写入 `default` 并注明覆盖哪些合法状态 | [control-flow-and-fsm.mdx](standards/control-flow-and-fsm.mdx) |
+| 3 | `if-else` | 每条 `if` 都有终结 `else`；空分支写 `/* do none */`；两边分别赋值 | [control-flow-and-fsm.mdx](standards/control-flow-and-fsm.mdx) |
+| 4 | 单一出口 | 返回变量在顶部声明，函数末尾只有一个 `return`，且只返回局部变量 | [control-flow-and-fsm.mdx](standards/control-flow-and-fsm.mdx) |
+| 5 | 数值与限幅 | 限幅走项目统一接口；不写有限性判断包裹计算，靠参数约束、除零保护和限幅保证稳定 | [numeric-and-safety.mdx](standards/numeric-and-safety.mdx) |
+| 6 | 周期入口与对象 | `Run*(void)` 无参；外部量在入口取一次再往下传；调用结果先放局部变量再作实参、条件或返回值，不嵌套调用；运行态只放在模块对象 | [architecture-and-tasks.mdx](standards/architecture-and-tasks.mdx) |
+| 7 | 三文件与分节 | 类型头、公开头、实现文件，分节顺序固定 | [architecture-and-tasks.mdx](standards/architecture-and-tasks.mdx) |
+| 8 | 排版与注释 | 按 `.clang-format` 和 `.editorconfig`；中文注释，块注释与行尾 `//` 分开 | [formatting-and-comments.mdx](standards/formatting-and-comments.mdx) |
+| 9 | 验证 | 能编译，查状态、边界、实时性和回归 | [review-checklist.mdx](workflows/review-checklist.mdx) |
+| 10 | 内部函数整改 | 短处理收进调用处，核心步骤留下 | [refactor-guide.mdx](workflows/refactor-guide.mdx) |
+
+项目专有的布尔常量、数学库、单位范围和旧宏移植，不在通用规范里展开，见 [ampere-pwrmotor.mdx](adapters/ampere-pwrmotor.mdx)。

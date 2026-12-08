@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "mcp": {
+    "siglent-sds": {
+      "owner": "toolkit",
+      "platforms": [
+        "darwin"
+      ],
+      "transport": "stdio",
+      "execution": "device-local",
+      "config": {
+        "command": "${HOME}/.local/share/sds800xhd-mcp/.venv/bin/python",
+        "args": [
+          "${HOME}/.local/share/sds800xhd-mcp/stdio_server.py"
+        ],
+        "startup_timeout_sec": 60,
+        "tool_timeout_sec": 300
+      },
+      "runtime": {
+        "repository": "/Users/yoshinoyuki/Documents/未命名文件夹/siglent-mcp-benchmark/repos/maxl",
+        "commit": "1166d60182dd71373188712a17df89a76099f510",
+        "installation_required_on_new_devices": true
+      }
+    },
+    "siglent-spd3303": {
+      "owner": "toolkit",
+      "platforms": [
+        "darwin"
+      ],
+      "transport": "stdio",
+      "execution": "device-local",
+      "config": {
+        "command": "${HOME}/.local/share/siglent-spd3303-mcp/.venv/bin/labmcp-bench-psu",
+        "args": [
+          "--address",
+          "${PSU_ADDRESS}"
+        ]
+      },
+      "runtime": {
+        "repository": "/Users/yoshinoyuki/Documents/未命名文件夹/spd3303-mcp/repos/lab-instrument-mcps",
+        "commit": "46545ea7eb818249a524c3340dc80657f448430f",
+        "installation_required_on_new_devices": true
+      }
+    },
+    "grep": {
+      "owner": "toolkit",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "transport": "streamable-http",
+      "execution": "remote",
+      "config": {
+        "type": "http",
+        "url": "https://mcp.grep.app"
+      }
+    },
+    "matlab": {
+      "owner": "toolkit",
+      "platforms": [
+        "win32"
+      ],
+      "transport": "stdio",
+      "execution": "device-local",
+      "enabled_by_default": false,
+      "config": {
+        "command": "C:\\Users\\sunimol\\AppData\\Roaming\\MathWorks\\Agentic Toolkits\\v1\\bin\\matlab-mcp-server.exe",
+        "args": [
+          "--matlab-root=D:\\Program Files\\MATLAB\\R2024b",
+          "--matlab-session-mode=auto",
+          "--extension-file=C:\\Users\\sunimol\\AppData\\Roaming\\MathWorks\\Agentic Toolkits\\v1\\toolkits\\simulink-agentic-toolkit\\tools\\tools.json",
+          "--disable-telemetry=true"
+        ],
+        "startup_timeout_sec": 120,
+        "tool_timeout_sec": 300
+      }
+    },
+    "computer-use": {
+      "owner": "codex-app",
+      "platforms": [
+        "darwin"
+      ],
+      "execution": "application-integrated",
+      "configuration_migration": "inventory-only; retain live application-generated configuration"
+    },
+    "node_repl": {
+      "owner": "codex-app",
+      "platforms": [
+        "darwin"
+      ],
+      "execution": "application-integrated",
+      "configuration_migration": "inventory-only; retain live application-generated configuration"
+    }
+  }
+}

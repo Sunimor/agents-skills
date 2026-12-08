@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "c-coding-style": {
+      "files": {
+        "README.mdx": "eddff718a5352c7be315763de278bda316c6d4100b3cacb345ebedea2dd49601",
+        "SKILL.md": "ca1e4a0ffb48311b6233f3e234ed115f8f68d3a25b308e8b18bcabf2a974740b",
+        "adapters/ampere-pwrmotor.mdx": "219b3d67ad88b2f26699c95e32553288c8bf6388bf8f3381063824d122cfd03f",
+        "examples/patterns.mdx": "4d0ffa865cbc62304c50875ff901ec3b9314c57ec78312ae4c7d422efbfe78c5",
+        "standards/architecture-and-tasks.mdx": "d10556715f8d3c860e5760ffcd7c8390b8b5df98dd224c66a8c189154133c784",
+        "standards/control-flow-and-fsm.mdx": "90b076a69bcd40f0ffef54802d7dd3df8e58aef7ea38c30115560d56803f3db2",
+        "standards/formatting-and-comments.mdx": "510ae0c2cf560e67fbf3669c425b4d83608686afd1b6802573364d2c6748285b",
+        "standards/naming-and-types.mdx": "d4592e06ba9a61b4d18baddf289cfd9ddf1cbf3b82e4a92e17d7b7ccbd816c03",
+        "standards/numeric-and-safety.mdx": "2580648ee99b08756cedfc62a6e3fc512f2d466a9139f05bbe8dd664d4508b10",
+        "workflows/refactor-guide.mdx": "1656a4d9deda5dc2afda2dd84c1a2bd8b61245851cc97b75373fb0e078063b95",
+        "workflows/review-checklist.mdx": "f8b185524b984a2a4887cbdc3a2a9d06b6dc6d9a42dffd2002b6c635e9ce4e57"
+      },
+      "content_sha256": "cfd2558a16331a97704ba2d6d0f39fd336b8516fb3d56148381dd1c71f79b3cc"
+    },
+    "doc-convert": {
+      "files": {
+        "SKILL.md": "f6497a25f5f037ed28fa37cdac35c7d439e2265bfbdf1c509f6b6fa58a6525f3",
+        "references/setup.md": "2dbfe23d767200caf2d4dbfddd38fc5b45bddb21e0242821d10a1b4624a5efea",
+        "references/troubleshooting.md": "6e98c6d2c5354e02d98c448f80b58f2af4c1aba1cf8bc75109cf3bdbefbb8a73",
+        "references/usage.md": "0042de78f26d308cf17653445f1067e2497146ef1ddb88fa4b69a2676cfc70f0"
+      },
+      "content_sha256": "6201b3a743aeadd9353ef24a83270f7e0a172b584264031d09a1144605296ed4"
+    },
+    "embedded-c-coding-standard": {
+      "files": {
+        "SKILL.md": "ad6be85cc0a84dd1a73ef736f451a6aea0a935d422313e86250e4596e5839790",
+        "references/coding-standard.md": "30ad87e97f0303368c14a7f5d7befaf533155c021444dcb8d727dd43c6597ed3"
+      },
+      "content_sha256": "5b86a6b87c621121ecbe0aa3810810146ad39eeddd798367ef90e4961522ccda"
+    },
+    "mineru": {
+      "files": {
+        "SKILL.md": "a4fad309c6f50cf03cab1a3f8debcc57584fda8ec52be2b0006635d90cba9e1a"
+      },
+      "content_sha256": "bf96e4eb5d12e33acd31246d3f7bf12774382dee8d1318656a85dc92e685d6c8"
+    },
+    "param-excel": {
+      "files": {
+        "SKILL.md": "26baccc6517bff5e3ce86448817207eaa745f9325796f3c9ab1555fa9c396d71"
+      },
+      "content_sha256": "28f1e5ecec8a942d5a26c970c297f994b1a670d595ec6a201cd348e12e3a1f58"
+    },
+    "tech-doc": {
+      "files": {
+        "SKILL.md": "1f9c3aa2d11e015dbeea44fc8cab1c360d91e68b51afd9c89ddde684e22af811",
+        "references/example-lowpass.md": "22be890412d6421ef3219e383eee92e84f31ca4e070c788f6679704ef4986e9d",
+        "references/review.md": "17b7503c5c3254bf86f7150668606e792917309256e19a39b719037ab9c17f28",
+        "references/standard.md": "96a39b7385b6ac0551bce8548b10e1184f928b4d559998a2849d4b521dc2df82",
+        "references/templates/algorithm.md": "f475d27c044006c00b11d6b8cd5902dd7b40d7e237b08d1b771cb8fa707dbc48",
+        "references/templates/architecture.md": "6a6cecf62e6b8a7795bcadde5982e3ddda51f1bd9978b48bbf8c17ebea5402f1",
+        "references/templates/calibration-report.md": "64fc282a9e196b13a64bebaff00ed866edd0d0fe2ffba0a011e7bd2dbaa1d0b6",
+        "references/templates/detailed-design.md": "4255c2d2f9f368f75c66f403b738aa55991c70ed8975716340ac3fae219266dd",
+        "references/templates/sad-sdd.md": "cda32ee3fc7a6dc724f651fede4e8af6d9d39ba84e63c33f8271831451bed0b7"
+      },
+      "content_sha256": "0c238115547995890e7bba0a0f5084a6ffa3525ce29c66e789a63a38d835d34a"
+    }
+  }
+}

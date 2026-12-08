@@ -1,0 +1,9 @@
+{{- $device := index . "toolkitDevice" | default "" -}}
+{{- if ne $device "mac-current" }}
+.agents
+.claude
+.gemini
+.dsh
+.workbuddy
+.codebuddy
+{{- end }}

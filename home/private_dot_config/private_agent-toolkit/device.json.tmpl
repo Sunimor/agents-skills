@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "platform": {{ .chezmoi.os | toJson }},
+  "architecture": {{ .chezmoi.arch | toJson }},
+  "hostname": {{ .chezmoi.hostname | toJson }},
+  "profile": {{ index . "profile" | default "default" | toJson }},
+  "home": {{ .chezmoi.homeDir | toJson }}
+}

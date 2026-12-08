@@ -1,9 +1,13 @@
-# MCP 配置模板
+# MCP 配置维护
 
-此目录用于保存审核后的 MCP 连接模板及安装说明，当前没有收录任何 MCP。
+实际定义集中在 [registry/mcp.json](../registry/mcp.json)，本目录不维护第二份配置模板。
 
-每项配置需说明运行环境、安装命令、传输方式、必要环境变量和验证方法。配置仅保留运行所需的字段，密钥和设备实际值由使用者在本机配置。
+- devices/mac-current.json 保存当前 Mac 的启用范围、目标配置和设备变量。
+- scripts/mcp_sync.py 只适配声明的 Codex/Claude MCP 条目，并验证非受管配置语义保持一致。
+- siglent-sds、siglent-spd3303 在当前 Mac 运行，迁移 Git 配置不代表迁移运行环境。
+- grep 只绑定当前 Mac 的 Claude ~/tmp 项目。
+- MATLAB 保持禁用；computer-use 和 node_repl 保持应用管理。
 
-在 CC Switch 的「MCP → 添加 MCP → 粘贴配置」中导入 JSON/TOML，确认参数及目标应用，再保存。不要假设所有客户端均支持同一种环境变量占位符；模板中使用的占位内容必须说明替换方法。
+注册表中的 ${HOME}、设备变量和 ${ENV:VARIABLE_NAME} 由本仓库适配器展开，不能把自定义注册表直接粘贴为 CC Switch 原生 MCP 配置。另一台设备使用 CC Switch 管理时，应先转换为该设备的原生 JSON/TOML，核对路径、依赖和认证后单独导入。同一 MCP 条目不同时交由 CC Switch 与适配器更新。
 
-不要提交 CC Switch 数据库、完整 Agent 配置、认证文件、真实 Token 或密码。远程 MCP 只保存连接配置，不代表服务已迁移到本地。
+新增工具时维护唯一注册表、设备绑定、运行环境说明和验证证据。不提交密钥或整个 Agent 配置文件。

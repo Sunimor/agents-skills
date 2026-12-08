@@ -1,0 +1,16 @@
+{{- $device := index . "toolkitDevice" | default "" -}}
+{{- if $device -}}
+#!/usr/bin/env python3
+# Registry: {{ include (joinPath .chezmoi.workingTree "registry" "mcp.json") | sha256sum }}
+# Device: {{ include (joinPath .chezmoi.workingTree "devices" (printf "%s.json" $device)) | sha256sum }}
+# Adapter: {{ include (joinPath .chezmoi.workingTree "scripts" "mcp_sync.py") | sha256sum }}
+# Dependencies: {{ include (joinPath .chezmoi.workingTree "uv.lock") | sha256sum }}
+# Project: {{ include (joinPath .chezmoi.workingTree "pyproject.toml") | sha256sum }}
+import subprocess
+subprocess.run([
+    {{ .toolkitUv | toJson }}, "run", "--locked", "--project",
+    {{ .chezmoi.workingTree | toJson }}, "python",
+    {{ joinPath .chezmoi.workingTree "scripts" "mcp_sync.py" | toJson }},
+    "apply", "--device", {{ $device | toJson }}
+], check=True)
+{{- end }}

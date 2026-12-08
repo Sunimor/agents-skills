@@ -1,13 +1,4 @@
+*.local.*
 .DS_Store
 __pycache__/
-*.py[cod]
 .venv/
-node_modules/
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.db
-*.db-wal
-*.db-shm

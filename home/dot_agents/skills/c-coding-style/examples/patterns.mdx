@@ -1,0 +1,108 @@
+# 写法对照
+
+下面是通用规范的最小正例。项目布尔常量和限幅函数名以适配层为准。
+
+## 内部校验
+
+```c
+static inline uint8_t Mod_CheckVal(float f32Val)
+{
+    uint8_t u8Ret;
+
+    if((f32Val >= 0.0F) && (f32Val <= MOD_VAL_MAX))
+    {
+        u8Ret = AMPERE_TRUE;
+    }
+    else
+    {
+        u8Ret = AMPERE_FALSE;
+    }
+
+    return u8Ret;
+}
+```
+
+## 状态机
+
+```c
+switch(g_ModObj.eState)
+{
+    case ModSt_Run:
+    {
+        /* 运行态处理 */
+        break;
+    }
+
+    case ModSt_Idle:
+    case ModSt_Uninit:
+    default:
+    {
+        /* Idle、Uninit 与非法枚举：保持安全输出 */
+        break;
+    }
+}
+```
+
+## 两边赋值
+
+```c
+if(u8Cond == AMPERE_TRUE)
+{
+    u8Due = AMPERE_TRUE;
+}
+else
+{
+    u8Due = AMPERE_FALSE;
+}
+```
+
+## 限幅后输出
+
+```c
+static float SpdCtl_CalcIq(SpdCtl_t *pSpdCtl, float f32SpdCmd, float f32SpdFbk)
+{
+    float f32Err;
+    float f32IqRaw;
+    float f32IqCmd;
+
+    f32Err = f32SpdCmd - f32SpdFbk;
+    f32IqRaw = Pi_Parallel(&pSpdCtl->Pi, f32Err);
+    f32IqCmd = FMath_Limit(f32IqRaw, pSpdCtl->Pi.f32OutMin, pSpdCtl->Pi.f32OutMax);
+
+    return f32IqCmd;
+}
+```
+
+## 周期入口采样再下传
+
+```c
+void Mod_Run10ms(void)
+{
+    StSys_e eStSys;
+    uint8_t u8FltLv;
+
+    eStSys = SSM_GetStSys();
+    u8FltLv = Flt_GetLvl();
+    Mod_StepCtrl(eStSys, u8FltLv);
+}
+```
+
+## 同层由上层依次调用
+
+```c
+void MC_Run1ms(void)
+{
+    Aflux_Run(&g_MCObj.Aflux, &g_MCObj.Foc, f32SinAg, f32CosAg);
+    Scvm_Run(&g_MCObj.Scvm, &g_MCObj.Foc);
+}
+```
+
+`Aflux.c` 不包含 `Scvm.h`，`Scvm.c` 不包含 `Aflux.h`。
+
+## 宏注释
+
+```c
+/* 母线与 dq 电压按线电压基准标幺。相电压圆是线电压基准除以根号 3，再乘利用率。 */
+#define MC_K_VOUTMAX (0.98F / FMATH_SQRT3) // 电流环电压圆。
+#define MC_K_VREFMAX (0.93F / FMATH_SQRT3) // 弱磁电压上限。
+```

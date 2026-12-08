@@ -1,0 +1,52 @@
+# Ampere_PwrMotor 适配
+
+本文件只写本仓库相对通用规范的补充和覆盖。写、改、审本仓库 C 时，通用规范先读 [standards/](../standards/naming-and-types.mdx)，再读本文件。项目符号以本文件为准。
+
+Git 提交和改动说明仍看仓库 `.cursor/rules/`。加密通道只看仓库 `.cursor/rules/encrypt-no-bypass.mdc`。分层、单一写者、10 ms 数据链看仓库根目录架构总览。
+
+## 布尔与查询
+
+- 真假只用 `Common/Ampere_types.h` 的 `AMPERE_TRUE` / `AMPERE_FALSE`。比较也用这两个常量。
+- 对外查询用 `Mod_GetState()` / `Mod_Get*`，不用 `_Is*` 接口。
+- 内部校验用 `Mod_Check*`。
+
+## 单位与范围
+
+- 转速用 `int16_t`（`s16`），单位 rpm，工程范围 -3000～3000。模块内部不再额外限幅。
+- 转速变化率和加减速度用 `int16_t`，单位 rpm/s，只取幅值。周期任务里乘本拍 Ts 得到每拍步长，四舍五入。
+- 电压、电流、功率、温度用 `float`，工程单位为 V、A、W、℃。
+- 电机控制内部标幺量用 `float`。基值在 `Prm/CtlPrm.h`，由 `Common/Ampere_Cfg.h` 汇总。
+- 取幅值：整数用 `Math_AbsSat16`，浮点用 `FMath_Abs`。不要临时写三目取负，除非本模块已经有局部函数。
+
+## 限幅与数学
+
+全仓浮点限幅只调用 `FMath_Limit`，开方等运算走 `MID/MATH` 已有接口。不在各模块再写 `*_IsFinite` 或 `*_Clamp`。
+
+## 周期与对象
+
+节拍按 PWM 20 kHz、1 ms、10 ms 这些固定周期，用宏乘 Ts 换算。不拿测量到的实际周期参与控制。
+
+单实例对象名 `g_ModObj`。大结构体复位先 `memset` 清零，再写非零初值。不要用复合字面量整对象赋零。
+
+## 移植旧工程宏
+
+当前实现要用到旧工程宏时，不包含旧头文件来引用。把用到的数值抄进当前模块 `.c` 自己的宏，计算只引用这些本地宏。
+
+旧工程包括 `legacy/`、`REF/`，以及尚未迁完的现有头文件（如 `FocParam.h`、`MotorParam.h`、`Ampere_ADC_HAL.h`）。
+
+1. 只抄本模块实际用到的宏。
+2. 宏放在当前模块 `.c`，名字用本模块前缀。
+3. 旧宏若是表达式，把它依赖的常量一并抄进来。本地宏之间可以互相引用。
+4. 抄入后的数值由本模块持有。之后改旧头文件，不会自动改到这里。
+
+采样码和偏置若已有 getter，可以包含对应头文件，通过 getter 读取。
+
+```c
+/* 从旧工程 DRV_SHUNT_OHM、DRV_AMP_GAIN、1.65V 抄入。 */
+#define ANIN_SHUNT_OHM      (0.0005F)
+#define ANIN_AMP_GAIN       (39.0F)
+#define ANIN_CUR_ZERO_V     (1.65F)
+#define ANIN_CURRENT_BASE_A (ANIN_CUR_ZERO_V / (ANIN_SHUNT_OHM * ANIN_AMP_GAIN))
+
+float f32Amp = f32Code * ANIN_CURRENT_BASE_A / (float)ANIN_ADC_MID;
+```
